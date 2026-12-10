@@ -149,7 +149,7 @@ function nextSession(){
   return null;
 }
 function targets(w,d){ // [{ex, tgt}]
-  return dayDef(d).ex.map(e => ({e, tgt: e.sets[w-1]}));
+  return dayDef(d).ex.map(e => ({e, tgt: e.sets[w-1]})).filter(t => t.tgt > 0); // 0セットの週は表示しない
 }
 function lastSets(exId, beforeW, beforeD){
   const sorted = state.logs.slice().sort((a,b) => (a.week*10+a.day)-(b.week*10+b.day));
